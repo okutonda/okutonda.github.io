@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-AO" data-bs-theme="dark">
+<html lang="pt-AO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,8 @@
 <meta name="description" content="A OKUTONDA Technologies desenvolve produtos de software, soluções personalizadas e websites para empresas, escolas e organizações em Angola. Conheça os nossos produtos e serviços.">
 <meta name="author" content="OKUTONDA Technologies">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#0e1015">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://okutonda.com/">
 
 <meta property="og:type" content="website">
@@ -40,599 +41,357 @@
 }
 </script>
 
-<!-- Tema e movimento definidos antes da pintura (evita "flash" de tema errado) -->
-<script>
-(function (d, w) {
-  var r = d.documentElement, t = null;
-  var m = function (q) { return w.matchMedia && w.matchMedia(q).matches; };
-  try { t = localStorage.getItem('okt-theme'); } catch (e) {}
-  r.setAttribute('data-bs-theme', t || (m('(prefers-color-scheme: light)') ? 'light' : 'dark'));
-  if (!m('(prefers-reduced-motion: reduce)')) {
-    r.classList.add('has-motion');
-    try { if (!sessionStorage.getItem('okt-intro')) r.classList.add('show-preloader'); } catch (e) {}
-    setTimeout(function () { if (!w.OKT_READY) r.classList.remove('has-motion', 'show-preloader'); }, 3000);
-  }
-})(document, window);
-</script>
+<script>document.documentElement.classList.add('js');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="image" href="img/hero/slider1-1600.webp" imagesrcset="img/hero/slider1-960.webp 960w, img/hero/slider1-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/okutonda.css">
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" integrity="sha384-InMmvD3VoYcY7hGjSC80aLb2bNNE4CzpX+Eq6FVDlmB0IKgDvmfPw4UY8L/M++iG" crossorigin="anonymous"></script>
-<script defer src="assets/js/okutonda.js"></script>
+<link rel="preload" as="image" href="img/hero/baia-1000.webp" imagesrcset="img/hero/baia-600.webp 600w, img/hero/baia-1000.webp 1000w" imagesizes="70vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="assets/css/home.css">
+<script defer src="assets/js/home.js"></script>
 </head>
 <body>
 
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
 
-<div class="preloader" aria-hidden="true">
-  <img class="logo-for-dark" src="img/logo/logo-write.webp" alt="" width="403" height="120">
-  <img class="logo-for-light" src="img/logo/logotipo.webp" alt="" width="438" height="120">
-  <div class="preloader__bar"><span></span></div>
-</div>
-
-<div class="bg-fx" aria-hidden="true">
-  <div class="bg-fx__blob bg-fx__blob--1"></div>
-  <div class="bg-fx__blob bg-fx__blob--2"></div>
-  <div class="bg-fx__blob bg-fx__blob--3"></div>
-  <div class="bg-fx__grid"></div>
-</div>
-
 <!-- ============ NAVEGAÇÃO ============ -->
-<header class="site-nav fixed-top">
-  <nav class="container" aria-label="Navegação principal">
-    <a class="brand" href="#inicio" aria-label="OKUTONDA Technologies — início">
-      <img class="logo-for-dark" src="img/logo/logo-write.webp" alt="" width="403" height="120">
-      <img class="logo-for-light" src="img/logo/logotipo.webp" alt="" width="438" height="120">
+<header class="nav" data-nav>
+  <div class="wrap nav__bar">
+    <a class="nav__brand" href="#inicio" aria-label="OKUTONDA Technologies — início">
+      <img src="img/logo/logo-write.webp" alt="" width="403" height="120">
     </a>
-    <ul class="nav-main d-none d-lg-flex" data-spy>
-      <li><a href="#inicio">Início</a></li>
-      <li><a href="#sobre">Sobre nós</a></li>
-      <li><a href="#solucoes">Soluções</a></li>
-      <li><a href="#produtos">Produtos</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Mudar para o modo claro">
-        <i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon-stars" aria-hidden="true"></i>
-      </button>
-      <a class="btn btn-brand btn-sm d-none d-lg-inline-flex" href="#contacto">Falar connosco</a>
-      <button type="button" class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menu">
-        <i class="bi bi-list" aria-hidden="true"></i>
+    <nav class="nav__links" aria-label="Navegação principal">
+      <ul data-spy>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm nav__cta" href="#contacto">Falar connosco</a>
+      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i>
       </button>
     </div>
-  </nav>
+  </div>
 </header>
 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="menu" aria-labelledby="menu-title">
-  <div class="offcanvas-header">
-    <h2 class="offcanvas-title h4 mb-0" id="menu-title">Menu</h2>
-    <button type="button" class="icon-btn" data-bs-dismiss="offcanvas" aria-label="Fechar menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-  </div>
-  <div class="offcanvas-body p-0 d-flex flex-column">
-    <ul class="offcanvas-nav flex-grow-1" data-spy>
-      <li><a href="#inicio"><i class="bi bi-house" aria-hidden="true"></i>Início</a></li>
-      <li><a href="#sobre"><i class="bi bi-building" aria-hidden="true"></i>Sobre nós</a></li>
-      <li><a href="#solucoes"><i class="bi bi-layers" aria-hidden="true"></i>Soluções</a></li>
-      <li><a href="#produtos"><i class="bi bi-boxes" aria-hidden="true"></i>Produtos</a></li>
-      <li><a href="#como-trabalhamos"><i class="bi bi-signpost-split" aria-hidden="true"></i>Como trabalhamos</a></li>
-      <li><a href="#sectores"><i class="bi bi-buildings" aria-hidden="true"></i>Sectores</a></li>
-      <li><a href="#faq"><i class="bi bi-question-circle" aria-hidden="true"></i>FAQ</a></li>
-      <li><a href="#contacto"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li>
+<div class="menu" id="menu" hidden data-menu>
+  <nav class="wrap" aria-label="Menu">
+    <ul>
+      <li><a href="#inicio"><span>01</span>Início</a></li>
+      <li><a href="#sobre"><span>02</span>Sobre nós</a></li>
+      <li><a href="#solucoes"><span>03</span>Soluções</a></li>
+      <li><a href="#produtos"><span>04</span>Produtos</a></li>
+      <li><a href="#como-trabalhamos"><span>05</span>Como trabalhamos</a></li>
+      <li><a href="#sectores"><span>06</span>Sectores</a></li>
+      <li><a href="#faq"><span>07</span>FAQ</a></li>
+      <li><a href="#contacto"><span>08</span>Contacto</a></li>
     </ul>
-    <div class="offcanvas-footer">
-      <a class="btn btn-brand" href="#contacto">Falar connosco</a>
-      <a class="btn btn-ghost" href="https://wa.me/244945317734" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i>Falar no WhatsApp</a>
+    <div class="menu__foot">
+      <a class="btn btn--primary" href="#contacto">Falar connosco</a>
+      <a class="btn btn--ghost" href="https://wa.me/244945317734" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
-  </div>
+  </nav>
 </div>
 
 <main id="conteudo" tabindex="-1">
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true">
-    <img src="img/hero/slider1-1600.webp" srcset="img/hero/slider1-960.webp 960w, img/hero/slider1-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="971" fetchpriority="high" decoding="async">
+  <div class="hero__scene" aria-hidden="true">
+    <img src="img/hero/baia-1000.webp" srcset="img/hero/baia-600.webp 600w, img/hero/baia-1000.webp 1000w" sizes="70vw" alt="" width="928" height="971" fetchpriority="high" decoding="async">
   </div>
-  <div class="container">
-    <div class="row align-items-center gy-5 gx-lg-5">
-      <div class="col-lg-7">
-        <p class="badge-okt badge-live mb-4" data-hero-item>Equipa em Luanda, Angola</p>
-        <h1 id="hero-title" data-hero-item>O software certo para o seu negócio — <em>pronto</em> ou à sua medida.</h1>
-        <p class="lead" data-hero-item>A OKUTONDA cria produtos próprios, módulos personalizados, soluções desenvolvidas de raiz e websites — para empresas, escolas e organizações angolanas.</p>
-        <div class="btn-group-okt" data-hero-item>
-          <a class="btn btn-brand" href="#produtos" data-magnetic>Ver os produtos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost" href="#solucoes">Como podemos ajudar</a>
-        </div>
-        <ul class="trust-row" data-hero-item>
-          <li><i class="bi bi-check-lg" aria-hidden="true"></i>Em conformidade com a AGT</li>
-          <li><i class="bi bi-check-lg" aria-hidden="true"></i>Suporte local</li>
-          <li><i class="bi bi-check-lg" aria-hidden="true"></i>Feito em Angola</li>
-        </ul>
-      </div>
 
-      <div class="col-lg-5" data-hero-item>
-        <nav class="hub" aria-label="Os nossos produtos">
-          <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-smil>
-            <defs>
-              <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#2F7BFA" stop-opacity=".28"/>
-                <stop offset="100%" stop-color="#2F7BFA" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="300" cy="300" r="230" fill="url(#hubGlow)"/>
-            <circle class="hub__orbit" cx="300" cy="300" r="190" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 7"/>
-            <g stroke="#2F7BFA" stroke-width="1.4" opacity=".45">
-              <line x1="300" y1="300" x2="300" y2="84"/>
-              <line x1="300" y1="300" x2="504" y2="228"/>
-              <line x1="300" y1="300" x2="420" y2="480"/>
-              <line x1="300" y1="300" x2="180" y2="480"/>
-              <line x1="300" y1="300" x2="96" y2="228"/>
-            </g>
-            <g fill="#8FCBFF">
-              <circle r="3" cx="0" cy="0" opacity="0"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M300,300 L300,84"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.6s" begin="0s" repeatCount="indefinite"/></circle>
-              <circle r="3" cx="0" cy="0" opacity="0"><animateMotion dur="3.8s" begin=".5s" repeatCount="indefinite" path="M300,300 L504,228"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.8s" begin=".5s" repeatCount="indefinite"/></circle>
-              <circle r="3" cx="0" cy="0" opacity="0"><animateMotion dur="3.4s" begin="1s" repeatCount="indefinite" path="M300,300 L420,480"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.4s" begin="1s" repeatCount="indefinite"/></circle>
-              <circle r="3" cx="0" cy="0" opacity="0"><animateMotion dur="4s" begin="1.5s" repeatCount="indefinite" path="M300,300 L180,480"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4s" begin="1.5s" repeatCount="indefinite"/></circle>
-              <circle r="3" cx="0" cy="0" opacity="0"><animateMotion dur="3.6s" begin="2s" repeatCount="indefinite" path="M300,300 L96,228"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.6s" begin="2s" repeatCount="indefinite"/></circle>
-            </g>
-          </svg>
-          <div class="hub__center" aria-hidden="true">
-            <img src="img/logo/logo-mark.webp" alt="" width="160" height="160">
-            <span>Produtos</span>
-          </div>
-          <a class="hub__node hub__node--1 accent-edu" href="produtos/edu/"><i class="bi bi-mortarboard" aria-hidden="true"></i>Edu</a>
-          <a class="hub__node hub__node--2 accent-erp" href="produtos/erp/"><i class="bi bi-briefcase" aria-hidden="true"></i>ERP</a>
-          <a class="hub__node hub__node--3 accent-pos" href="produtos/pos/"><i class="bi bi-cart3" aria-hidden="true"></i>POS</a>
-          <a class="hub__node hub__node--4 accent-crm" href="produtos/crm/"><i class="bi bi-people" aria-hidden="true"></i>CRM</a>
-          <a class="hub__node hub__node--5 accent-hr" href="produtos/hr/"><i class="bi bi-person-badge" aria-hidden="true"></i>HR</a>
-        </nav>
-        <p class="hub-caption mono-label">Os nossos produtos — cada nó abre o site respectivo</p>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" data-split>Software que cumpre a lei angolana, pronto ou feito à sua medida</h1>
+      <p class="hero__lead" data-rise>A OKUTONDA cria produtos próprios, módulos personalizados, soluções desenvolvidas de raiz e websites para empresas, escolas e organizações em Luanda.</p>
+      <div class="hero__actions" data-rise>
+        <a class="btn btn--primary btn--lg" href="#produtos">Ver os produtos <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#solucoes">Como podemos ajudar</a>
       </div>
     </div>
+
+    <figure class="hero__doc" data-rise>
+      <div class="doc">
+        <header class="doc__head">
+          <div>
+            <p class="doc__kind">Factura</p>
+            <p class="doc__no">FT 2026/0142</p>
+          </div>
+          <p class="doc__date">09/12/2026</p>
+        </header>
+        <dl class="doc__parties">
+          <div><dt>Emitente</dt><dd>Mercearia Kimpa, Lda.<br>Luanda</dd></div>
+          <div><dt>Cliente</dt><dd>Hotel Baía Azul, S.A.<br>Luanda</dd></div>
+        </dl>
+        <table class="doc__table">
+          <thead><tr><th scope="col">Descrição</th><th scope="col">Qtd.</th><th scope="col">Total (Kz)</th></tr></thead>
+          <tbody>
+            <tr><td>Arroz, saco de 25 kg</td><td>4</td><td>74 000,00</td></tr>
+            <tr><td>Óleo alimentar, 5 L</td><td>6</td><td>37 200,00</td></tr>
+            <tr><td>Açúcar, saco de 50 kg</td><td>2</td><td>59 000,00</td></tr>
+          </tbody>
+        </table>
+        <dl class="doc__totals">
+          <div><dt>Subtotal</dt><dd>170 200,00</dd></div>
+          <div><dt>IVA 14%</dt><dd>23 828,00</dd></div>
+          <div class="doc__total"><dt>Total</dt><dd>194 028,00 Kz</dd></div>
+        </dl>
+      </div>
+      <figcaption>Exemplo de factura com IVA, emitida no Okutonda POS</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ============ NÚMEROS ============ -->
-<section class="stats-strip" aria-label="A OKUTONDA em números">
-  <div class="container">
-    <div class="row g-0" data-reveal-group>
-      <div class="col-6 col-lg-3"><div class="stat"><p class="stat__value"><span data-count-to="5"><span data-count-value>5</span></span><span class="unit">+</span></p><p class="mono-label">Anos de experiência</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat"><p class="stat__value"><span data-count-to="5"><span data-count-value>5</span></span></p><p class="mono-label">Produtos próprios</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat"><p class="stat__value"><span data-count-to="100"><span data-count-value>100</span></span><span class="unit">%</span></p><p class="mono-label">Suporte local</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat"><p class="stat__value">AO</p><p class="mono-label">Feito em Angola</p></div></div>
-    </div>
+<section class="ledger" aria-label="A OKUTONDA em números">
+  <div class="wrap">
+    <dl class="ledger__row" data-stagger>
+      <div><dt>Produtos próprios</dt><dd>05</dd></div>
+      <div><dt>Anos de experiência</dt><dd>5+</dd></div>
+      <div><dt>Facturação em conformidade</dt><dd>AGT</dd></div>
+      <div><dt>Equipa e suporte local</dt><dd>Luanda</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ============ TECNOLOGIA E PARCEIROS ============ -->
-<section class="section--strip" aria-labelledby="parceiros-title">
-  <div class="container">
-    <h2 id="parceiros-title" class="mono-label text-center mb-4">Tecnologia e parceiros</h2>
-    <ul class="visually-hidden">
-      <li>Angola Cables</li><li>Host2Africa</li><li>GitHub</li><li>GitHub Actions</li>
+<section class="partners" aria-labelledby="parceiros-title">
+  <div class="wrap partners__row">
+    <h2 id="parceiros-title" class="partners__title">Tecnologia e parceiros</h2>
+    <ul class="partners__logos">
+      <li><img src="img/partners/angola-cables-mono.webp" alt="Angola Cables" width="258" height="72" loading="lazy"></li>
+      <li><img src="img/partners/host2africa-mono.webp" alt="Host2Africa" width="112" height="72" loading="lazy"></li>
+      <li><img src="img/partners/github-mono.webp" alt="GitHub" width="230" height="72" loading="lazy"></li>
+      <li><img src="img/partners/github-actions-mono.webp" alt="GitHub Actions" width="94" height="72" loading="lazy"></li>
     </ul>
-  </div>
-  <div class="marquee" aria-hidden="true" data-reveal>
-    <div class="marquee__track">
-      <!-- O conjunto repete-se 4 vezes para preencher ecrãs largos; a animação desloca -50% -->
-      <div class="partner-logo"><img src="img/partners/angola-cables-mono.webp" alt="" width="258" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/host2africa-mono.webp" alt="" width="112" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-mono.webp" alt="" width="230" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-actions-mono.webp" alt="" width="94" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/angola-cables-mono.webp" alt="" width="258" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/host2africa-mono.webp" alt="" width="112" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-mono.webp" alt="" width="230" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-actions-mono.webp" alt="" width="94" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/angola-cables-mono.webp" alt="" width="258" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/host2africa-mono.webp" alt="" width="112" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-mono.webp" alt="" width="230" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-actions-mono.webp" alt="" width="94" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/angola-cables-mono.webp" alt="" width="258" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/host2africa-mono.webp" alt="" width="112" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-mono.webp" alt="" width="230" height="72" loading="lazy"></div>
-      <div class="partner-logo"><img src="img/partners/github-actions-mono.webp" alt="" width="94" height="72" loading="lazy"></div>
-    </div>
   </div>
 </section>
 
 <!-- ============ SOBRE ============ -->
-<section class="section" id="sobre" aria-labelledby="sobre-title">
-  <div class="container">
-    <div class="row align-items-center gy-5 gx-lg-5">
-      <div class="col-lg-5" data-reveal>
-        <div class="about-panel">
-          <img src="img/about-1-800.webp" alt="" width="800" height="1067" loading="lazy" decoding="async">
-          <div class="d-flex justify-content-between position-relative">
-            <span class="mono-label">OKT / Sobre</span>
-            <span class="mono-label">Luanda, AO</span>
-          </div>
-          <p class="about-panel__figure position-relative mb-0"><b>05</b><span>Produtos<br>próprios</span></p>
-        </div>
-      </div>
-
-      <div class="col-lg-7" data-reveal data-reveal-delay="120">
-        <p class="eyebrow">Quem somos</p>
-        <h2 id="sobre-title">Uma equipa de engenharia de software, em Luanda.</h2>
-        <p class="lead mb-4">A OKUTONDA Technologies desenvolve produtos de software, soluções personalizadas e websites para empresas, escolas e organizações em Angola — pensados desde o início para a realidade fiscal, monetária e de conectividade do país.</p>
-        <p class="text-muted-okt">Para além dos nossos produtos próprios, construímos soluções à medida sempre que uma necessidade específica o justifique — de um módulo adicional a uma plataforma feita de raiz.</p>
-        <ul class="check-list my-5">
-          <li><span><strong>Conformidade fiscal nativa</strong> — facturação alinhada com os requisitos da AGT e cálculo de IRT e INSS, pensados para Angola desde a primeira linha de código.</span></li>
-          <li><span><strong>Suporte local, em Luanda</strong> — a nossa equipa técnica está presente na cidade, sem intermediários entre si e quem construiu o sistema.</span></li>
-          <li><span><strong>Um único parceiro tecnológico</strong> — produto pronto, módulo personalizado, sistema à medida ou website: resolvemos tudo com a mesma equipa.</span></li>
-        </ul>
-        <div class="btn-group-okt">
-          <a class="btn btn-brand" href="#solucoes">As nossas soluções <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost" href="#produtos">Ver os produtos</a>
-        </div>
+<section class="section section--paper" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap split">
+    <div class="split__head" data-reveal>
+      <p class="eyebrow">Quem somos</p>
+      <h2 id="sobre-title">Uma equipa de engenharia de software, em Luanda</h2>
+    </div>
+    <div class="split__body" data-reveal>
+      <p class="lead">A OKUTONDA Technologies desenvolve produtos de software, soluções personalizadas e websites para empresas, escolas e organizações em Angola — pensados desde o início para a realidade fiscal, monetária e de conectividade do país.</p>
+      <p>Para além dos nossos produtos próprios, construímos soluções à medida sempre que uma necessidade específica o justifique — de um módulo adicional a uma plataforma feita de raiz.</p>
+      <dl class="facts">
+        <div><dt>Conformidade fiscal nativa</dt><dd>Facturação alinhada com os requisitos da AGT e cálculo de IRT e INSS, pensados para Angola desde a primeira linha de código.</dd></div>
+        <div><dt>Suporte local, em Luanda</dt><dd>A nossa equipa técnica está presente na cidade, sem intermediários entre si e quem construiu o sistema.</dd></div>
+        <div><dt>Um único parceiro tecnológico</dt><dd>Produto pronto, módulo personalizado, sistema à medida ou website: resolvemos tudo com a mesma equipa.</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn--dark" href="#solucoes">As nossas soluções <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--line" href="#produtos">Ver os produtos</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="container" aria-hidden="true"><div class="divider-dots"><span></span><i></i><span></span><i></i><span></span></div></div>
-
 <!-- ============ SOLUÇÕES ============ -->
-<section class="section" id="solucoes" aria-labelledby="solucoes-title">
-  <div class="container">
-    <header class="section-head" data-reveal>
+<section class="section section--paper section--flush" id="solucoes" aria-labelledby="solucoes-title">
+  <div class="wrap split split--sticky">
+    <div class="split__head" data-reveal>
       <p class="eyebrow">Como pode trabalhar connosco</p>
-      <h2 id="solucoes-title">Quatro formas de resolver o seu problema.</h2>
+      <h2 id="solucoes-title">Quatro formas de resolver o seu problema</h2>
       <p class="lead">Escolha o que faz sentido para o seu negócio — ou fale connosco e ajudamos a decidir.</p>
-    </header>
-
-    <div class="row g-4" data-reveal-group>
-      <div class="col-sm-6 col-lg-3">
-        <article class="card-okt">
-          <span class="icon-tile" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></span>
-          <h3>Produtos prontos</h3>
-          <p>Adopte um dos nossos produtos e comece a usá-lo em poucas semanas — já testado e a funcionar noutras operações em Angola.</p>
-        </article>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="card-okt">
-          <span class="icon-tile" aria-hidden="true"><i class="bi bi-puzzle"></i></span>
-          <h3>Módulos personalizados</h3>
-          <p>Já usa um dos nossos produtos? Desenvolvemos módulos adicionais, feitos à medida das particularidades da sua operação.</p>
-        </article>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="card-okt">
-          <span class="icon-tile" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
-          <h3>Desenvolvimento à medida</h3>
-          <p>Quando nenhuma solução pronta resolve o problema, construímos um sistema de raiz, desenhado exclusivamente para o seu negócio.</p>
-        </article>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="card-okt">
-          <span class="icon-tile" aria-hidden="true"><i class="bi bi-globe2"></i></span>
-          <h3>Criação de websites</h3>
-          <p>Desenvolvemos o website institucional ou comercial do seu negócio, com identidade e conteúdo próprios.</p>
-        </article>
-      </div>
+      <a class="link" href="#contacto">Não sabe qual escolher? Fale connosco <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-
-    <div class="callout callout--bar mt-5" data-reveal>
-      <p class="mb-0 text-muted-okt measure-md">Não sabe qual das quatro opções faz mais sentido para si? Conte-nos o problema e indicamos o caminho.</p>
-      <a class="btn btn-brand btn-sm" href="#contacto">Falar connosco</a>
-    </div>
+    <ol class="steps" data-stagger>
+      <li class="steps__item"><span class="num">01</span><div><h3>Produtos prontos</h3><p>Adopte um dos nossos produtos e comece a usá-lo em poucas semanas — já testado e a funcionar noutras operações em Angola.</p></div></li>
+      <li class="steps__item"><span class="num">02</span><div><h3>Módulos personalizados</h3><p>Já usa um dos nossos produtos? Desenvolvemos módulos adicionais, feitos à medida das particularidades da sua operação.</p></div></li>
+      <li class="steps__item"><span class="num">03</span><div><h3>Desenvolvimento à medida</h3><p>Quando nenhuma solução pronta resolve o problema, construímos um sistema de raiz, desenhado exclusivamente para o seu negócio.</p></div></li>
+      <li class="steps__item"><span class="num">04</span><div><h3>Criação de websites</h3><p>Desenvolvemos o website institucional ou comercial do seu negócio, com identidade e conteúdo próprios.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ PRODUTOS ============ -->
-<section class="section section--alt" id="produtos" aria-labelledby="produtos-title">
-  <div class="container">
-    <header class="section-head" data-reveal>
+<section class="section section--ink" id="produtos" aria-labelledby="produtos-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
       <p class="eyebrow">Os nossos produtos</p>
-      <h2 id="produtos-title">Os produtos que já construímos.</h2>
+      <h2 id="produtos-title">Os produtos que já construímos</h2>
       <p class="lead">Cinco produtos próprios, prontos a adoptar — o ponto de partida para encontrar a solução certa. Cada um tem o seu próprio site, com todos os detalhes.</p>
     </header>
 
-    <div class="row g-4 tilt-scope" data-reveal-group>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--interactive product-card accent-edu" data-tilt="3">
-          <div class="product-card__head">
-            <span class="icon-tile" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
-            <span class="mono-label">OKT · EDU</span>
-          </div>
-          <h3>Okutonda Edu</h3>
-          <p>Gestão académica e administrativa completa: matrículas, pautas, propinas e comunicação com os encarregados de educação.</p>
-          <a class="link-arrow stretched-link" href="produtos/edu/">Conhecer o Okutonda Edu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--interactive product-card accent-erp" data-tilt="3">
-          <div class="product-card__head">
-            <span class="icon-tile" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
-            <span class="mono-label">OKT · ERP</span>
-          </div>
-          <h3>Okutonda ERP</h3>
-          <p>Gestão empresarial integrada: finanças, tesouraria, compras, inventário e contabilidade, de acordo com a legislação angolana.</p>
-          <a class="link-arrow stretched-link" href="produtos/erp/">Conhecer o Okutonda ERP <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--interactive product-card accent-pos" data-tilt="3">
-          <div class="product-card__head">
-            <span class="icon-tile" aria-hidden="true"><i class="bi bi-cart3"></i></span>
-            <span class="mono-label">OKT · POS</span>
-          </div>
-          <h3>Okutonda POS</h3>
-          <p>Facturação comercial e ponto de venda, com emissão de documentos alinhados com os requisitos da AGT — mesmo sem ligação à internet.</p>
-          <a class="link-arrow stretched-link" href="produtos/pos/">Conhecer o Okutonda POS <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--interactive product-card accent-crm" data-tilt="3">
-          <div class="product-card__head">
-            <span class="icon-tile" aria-hidden="true"><i class="bi bi-people"></i></span>
-            <span class="mono-label">OKT · CRM</span>
-          </div>
-          <h3>Okutonda CRM</h3>
-          <p>Organização do funil de vendas, histórico de contactos e acompanhamento comercial da sua equipa.</p>
-          <a class="link-arrow stretched-link" href="produtos/crm/">Conhecer o Okutonda CRM <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--interactive product-card accent-hr" data-tilt="3">
-          <div class="product-card__head">
-            <span class="icon-tile" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
-            <span class="mono-label">OKT · HR</span>
-          </div>
-          <h3>Okutonda HR</h3>
-          <p>Processamento salarial com IRT e INSS, gestão de férias e faltas, e ficha digital de cada colaborador.</p>
-          <a class="link-arrow stretched-link" href="produtos/hr/">Conhecer o Okutonda HR <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <article class="card-okt card-okt--dashed">
-          <span class="icon-tile" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
-          <h3>Precisa de algo que ainda não existe?</h3>
-          <p class="mb-4 measure-xs">Um módulo adicional ou uma solução construída de raiz — é o que fazemos nas outras duas opções.</p>
-          <a class="btn btn-ghost btn-sm" href="#solucoes">Ver as soluções</a>
-        </article>
-      </div>
-    </div>
+    <ul class="index" data-index>
+      <li><a class="index__row" href="produtos/edu/"><span class="num">01</span><span class="index__name">Okutonda Edu</span><span class="index__desc">Gestão académica e administrativa completa: matrículas, pautas, propinas e comunicação com os encarregados de educação.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— conhecer o Okutonda Edu</span></a></li>
+      <li><a class="index__row" href="produtos/erp/"><span class="num">02</span><span class="index__name">Okutonda ERP</span><span class="index__desc">Gestão empresarial integrada: finanças, tesouraria, compras, inventário e contabilidade, de acordo com a legislação angolana.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— conhecer o Okutonda ERP</span></a></li>
+      <li><a class="index__row" href="produtos/pos/"><span class="num">03</span><span class="index__name">Okutonda POS</span><span class="index__desc">Facturação comercial e ponto de venda, com emissão de documentos alinhados com os requisitos da AGT — mesmo sem ligação à internet.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— conhecer o Okutonda POS</span></a></li>
+      <li><a class="index__row" href="produtos/crm/"><span class="num">04</span><span class="index__name">Okutonda CRM</span><span class="index__desc">Organização do funil de vendas, histórico de contactos e acompanhamento comercial da sua equipa.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— conhecer o Okutonda CRM</span></a></li>
+      <li><a class="index__row" href="produtos/hr/"><span class="num">05</span><span class="index__name">Okutonda HR</span><span class="index__desc">Processamento salarial com IRT e INSS, gestão de férias e faltas, e ficha digital de cada colaborador.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— conhecer o Okutonda HR</span></a></li>
+      <li class="index__more"><a class="index__row" href="#solucoes"><span class="num">+</span><span class="index__name">Precisa de algo que ainda não existe?</span><span class="index__desc">Um módulo adicional ou uma solução construída de raiz — é o que fazemos nas outras duas opções.</span><svg class="arrow" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">— ver as soluções</span></a></li>
+    </ul>
   </div>
 </section>
 
 <!-- ============ COMO TRABALHAMOS ============ -->
-<section class="section" id="como-trabalhamos" aria-labelledby="metodo-title">
-  <div class="container">
-    <div class="row gy-5 gx-lg-5">
-      <div class="col-lg-5">
-        <div class="method-intro" data-reveal>
-          <p class="eyebrow">Metodologia</p>
-          <h2 id="metodo-title">Do primeiro contacto ao suporte contínuo.</h2>
-          <p class="lead mb-5">O mesmo processo, quer esteja a adoptar um produto pronto, quer a pedir algo à medida.</p>
-          <dl class="method-phases">
-            <div><dt><span class="method-phases__num">01–02</span>Planeamento</dt><dd>Entender o problema e escolher o caminho.</dd></div>
-            <div><dt><span class="method-phases__num">03–04</span>Implementação</dt><dd>Construir, configurar, lançar e formar.</dd></div>
-            <div><dt><span class="method-phases__num">05</span>Acompanhamento</dt><dd>Suporte local e evolução contínua.</dd></div>
-          </dl>
-          <a class="btn btn-ghost mt-5" href="#contacto">Começar pelo diagnóstico <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-
-      <div class="col-lg-7">
-        <ol class="timeline" data-reveal-group>
-          <li><span class="timeline__num" aria-hidden="true">01</span><div class="timeline__card"><p class="timeline__phase"><i class="bi bi-search" aria-hidden="true"></i>Planeamento</p><h3>Diagnóstico</h3><p>Percebemos o problema, os processos actuais e os dados já existentes antes de sugerir qualquer caminho.</p></div></li>
-          <li><span class="timeline__num" aria-hidden="true">02</span><div class="timeline__card"><p class="timeline__phase"><i class="bi bi-signpost-split" aria-hidden="true"></i>Planeamento</p><h3>Recomendação</h3><p>Indicamos se faz mais sentido um produto pronto, um módulo adicional, uma solução à medida — ou uma combinação das três.</p></div></li>
-          <li><span class="timeline__num" aria-hidden="true">03</span><div class="timeline__card"><p class="timeline__phase"><i class="bi bi-code-slash" aria-hidden="true"></i>Implementação</p><h3>Desenvolvimento ou configuração</h3><p>Construímos ou configuramos a solução escolhida, com prazos e custos definidos antes de começar.</p></div></li>
-          <li><span class="timeline__num" aria-hidden="true">04</span><div class="timeline__card"><p class="timeline__phase"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>Implementação</p><h3>Lançamento e formação</h3><p>Acompanhamos a entrada em produção e formamos a sua equipa até estar confortável com o sistema.</p></div></li>
-          <li><span class="timeline__num" aria-hidden="true">05</span><div class="timeline__card"><p class="timeline__phase"><i class="bi bi-headset" aria-hidden="true"></i>Acompanhamento</p><h3>Suporte contínuo</h3><p>Suporte técnico local depois do lançamento, com actualizações e evolução à medida que o negócio cresce.</p></div></li>
-        </ol>
-      </div>
+<section class="section section--paper" id="como-trabalhamos" aria-labelledby="metodo-title">
+  <div class="wrap split split--sticky">
+    <div class="split__head" data-reveal>
+      <p class="eyebrow">Metodologia</p>
+      <h2 id="metodo-title">Do primeiro contacto ao suporte contínuo</h2>
+      <p class="lead">O mesmo processo, quer esteja a adoptar um produto pronto, quer a pedir algo à medida.</p>
+      <dl class="phases">
+        <div><dt>01–02</dt><dd><strong>Planeamento</strong>Entender o problema e escolher o caminho.</dd></div>
+        <div><dt>03–04</dt><dd><strong>Implementação</strong>Construir, configurar, lançar e formar.</dd></div>
+        <div><dt>05</dt><dd><strong>Acompanhamento</strong>Suporte local e evolução contínua.</dd></div>
+      </dl>
+      <a class="btn btn--dark" href="#contacto">Começar pelo diagnóstico <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+
+    <ol class="timeline" data-timeline>
+      <li><span class="num">01</span><div><p class="timeline__phase">Planeamento</p><h3>Diagnóstico</h3><p>Percebemos o problema, os processos actuais e os dados já existentes antes de sugerir qualquer caminho.</p></div></li>
+      <li><span class="num">02</span><div><p class="timeline__phase">Planeamento</p><h3>Recomendação</h3><p>Indicamos se faz mais sentido um produto pronto, um módulo adicional, uma solução à medida — ou uma combinação das três.</p></div></li>
+      <li><span class="num">03</span><div><p class="timeline__phase">Implementação</p><h3>Desenvolvimento ou configuração</h3><p>Construímos ou configuramos a solução escolhida, com prazos e custos definidos antes de começar.</p></div></li>
+      <li><span class="num">04</span><div><p class="timeline__phase">Implementação</p><h3>Lançamento e formação</h3><p>Acompanhamos a entrada em produção e formamos a sua equipa até estar confortável com o sistema.</p></div></li>
+      <li><span class="num">05</span><div><p class="timeline__phase">Acompanhamento</p><h3>Suporte contínuo</h3><p>Suporte técnico local depois do lançamento, com actualizações e evolução à medida que o negócio cresce.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ SECTORES ============ -->
-<section class="section section--alt" id="sectores" aria-labelledby="sectores-title">
-  <div class="container">
-    <header class="section-head section-head--center" data-reveal>
+<section class="section section--ink" id="sectores" aria-labelledby="sectores-title">
+  <div class="wrap split">
+    <div class="split__head" data-reveal>
       <p class="eyebrow">Onde actuamos</p>
-      <h2 id="sectores-title">Sectores que já apoiamos.</h2>
-      <p class="lead mx-auto">Os mesmos produtos e o mesmo processo, adaptados à realidade de cada sector.</p>
-    </header>
-    <div class="sector-grid" data-reveal-group>
-      <div><i class="bi bi-mortarboard" aria-hidden="true"></i><h3>Educação</h3><p>Escolas e institutos com gestão académica e financeira unificada.</p></div>
-      <div><i class="bi bi-shop" aria-hidden="true"></i><h3>Retalho e distribuição</h3><p>Facturação certificada e stock em múltiplos pontos de venda.</p></div>
-      <div><i class="bi bi-hospital" aria-hidden="true"></i><h3>Saúde e farmácia</h3><p>Gestão de stock sensível, vendas e conformidade fiscal.</p></div>
-      <div><i class="bi bi-tools" aria-hidden="true"></i><h3>Indústria e construção</h3><p>Controlo de inventário, fornecedores e obras em curso.</p></div>
-      <div><i class="bi bi-bank" aria-hidden="true"></i><h3>Serviços financeiros</h3><p>Tesouraria, contabilidade e relatórios prontos para auditoria.</p></div>
-      <div><i class="bi bi-people" aria-hidden="true"></i><h3>Organizações e ONG</h3><p>Gestão de pessoas, financiamento e prestação de contas.</p></div>
+      <h2 id="sectores-title">Sectores que já apoiamos</h2>
+      <p class="lead">Os mesmos produtos e o mesmo processo, adaptados à realidade de cada sector.</p>
     </div>
+    <ul class="sectors" data-stagger>
+      <li><h3>Educação</h3><p>Escolas e institutos com gestão académica e financeira unificada.</p></li>
+      <li><h3>Retalho e distribuição</h3><p>Facturação certificada e stock em múltiplos pontos de venda.</p></li>
+      <li><h3>Saúde e farmácia</h3><p>Gestão de stock sensível, vendas e conformidade fiscal.</p></li>
+      <li><h3>Indústria e construção</h3><p>Controlo de inventário, fornecedores e obras em curso.</p></li>
+      <li><h3>Serviços financeiros</h3><p>Tesouraria, contabilidade e relatórios prontos para auditoria.</p></li>
+      <li><h3>Organizações e ONG</h3><p>Gestão de pessoas, financiamento e prestação de contas.</p></li>
+    </ul>
   </div>
 </section>
 
 <!-- ============ CLIENTES E TESTEMUNHOS ============
-     [PREENCHER] Secção nova, reservada para prova social.
-     Substituir cada bloco marcado com [PREENCHER] por dados reais e autorizados.
-     Enquanto não houver dados, pode ocultar a secção inteira com o atributo `hidden`. -->
-<section class="section" id="clientes" aria-labelledby="clientes-title" data-placeholder>
-  <div class="container">
-    <header class="section-head section-head--center" data-reveal>
+     [PREENCHER] Secção reservada para prova social, oculta até haver dados reais e autorizados.
+     Para a mostrar: remover o atributo `hidden` e preencher a lista de clientes e os testemunhos. -->
+<section class="section section--paper" id="clientes" aria-labelledby="clientes-title" hidden>
+  <div class="wrap">
+    <header class="head">
       <p class="eyebrow">Confiança</p>
-      <h2 id="clientes-title">Quem já trabalha connosco.</h2>
-      <p class="lead mx-auto">Empresas, escolas e organizações angolanas que confiam a sua gestão à OKUTONDA.</p>
+      <h2 id="clientes-title">Quem já trabalha connosco</h2>
     </header>
-
-    <ul class="row g-3 list-unstyled mb-5" data-reveal-group aria-label="Clientes">
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-      <li class="col-6 col-md-4 col-lg-2"><div class="client-slot">[PREENCHER]<br>Logótipo do cliente</div></li>
-    </ul>
-
-    <div class="row g-4" data-reveal-group>
-      <div class="col-md-6 col-lg-4">
-        <figure class="card-okt testimonial mb-0">
-          <i class="bi bi-quote" aria-hidden="true"></i>
-          <blockquote><p><span class="placeholder-tag">[PREENCHER]</span> Testemunho real de um cliente, com autorização escrita para publicação.</p></blockquote>
-          <figcaption><span class="avatar" aria-hidden="true">--</span><span><cite>[PREENCHER] Nome</cite><span>[PREENCHER] Cargo · Organização</span></span></figcaption>
-        </figure>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <figure class="card-okt testimonial mb-0">
-          <i class="bi bi-quote" aria-hidden="true"></i>
-          <blockquote><p><span class="placeholder-tag">[PREENCHER]</span> Testemunho real de um cliente, com autorização escrita para publicação.</p></blockquote>
-          <figcaption><span class="avatar" aria-hidden="true">--</span><span><cite>[PREENCHER] Nome</cite><span>[PREENCHER] Cargo · Organização</span></span></figcaption>
-        </figure>
-      </div>
-      <div class="col-md-6 col-lg-4">
-        <figure class="card-okt testimonial mb-0">
-          <i class="bi bi-quote" aria-hidden="true"></i>
-          <blockquote><p><span class="placeholder-tag">[PREENCHER]</span> Testemunho real de um cliente, com autorização escrita para publicação.</p></blockquote>
-          <figcaption><span class="avatar" aria-hidden="true">--</span><span><cite>[PREENCHER] Nome</cite><span>[PREENCHER] Cargo · Organização</span></span></figcaption>
-        </figure>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section section--alt" id="faq" aria-labelledby="faq-title">
-  <div class="container">
-    <header class="section-head section-head--center" data-reveal>
+<section class="section section--paper" id="faq" aria-labelledby="faq-title">
+  <div class="wrap split">
+    <div class="split__head" data-reveal>
       <p class="eyebrow">Perguntas frequentes</p>
-      <h2 id="faq-title">Antes de nos escrever.</h2>
-    </header>
-
-    <div class="accordion faq" id="faq-list" data-reveal>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">Quantos produtos têm disponíveis?</button></h3>
-        <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-list"><div class="accordion-body">Temos cinco produtos próprios — Okutonda Edu, ERP, POS, CRM e HR — que podem ser adoptados de forma independente. Cada um tem o seu próprio site, com todos os detalhes.</div></div>
-      </div>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">Só trabalham com produtos já prontos?</button></h3>
-        <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Não. Também desenvolvemos módulos personalizados para quem já usa um dos nossos produtos, soluções construídas de raiz para necessidades específicas e websites para negócios sem qualquer ligação aos nossos produtos.</div></div>
-      </div>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">Posso adaptar um produto já existente à minha empresa?</button></h3>
-        <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Sim — é exactamente para isso que existem os módulos personalizados: funcionalidades extra construídas sobre um produto que já usa.</div></div>
-      </div>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">Quanto tempo demora um projecto?</button></h3>
-        <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Depende do tipo de solução. Um produto pronto pode ficar operacional em poucas semanas; um sistema à medida ou um website exigem um prazo definido em conjunto, após o diagnóstico inicial.</div></div>
-      </div>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">O Okutonda POS funciona sem internet?</button></h3>
-        <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Sim — o Okutonda POS foi desenhado para continuar a facturar sem ligação à internet, sincronizando automaticamente assim que a ligação é restabelecida.</div></div>
-      </div>
-      <div class="accordion-item">
-        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6" aria-expanded="false" aria-controls="faq-6">Como funciona o suporte depois do lançamento?</button></h3>
-        <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Suporte técnico contínuo por telefone, WhatsApp e, quando necessário, presencialmente — prestado pela mesma equipa que desenvolveu a solução.</div></div>
-      </div>
+      <h2 id="faq-title">Antes de nos escrever</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details name="faq" open><summary>Quantos produtos têm disponíveis?</summary><p>Temos cinco produtos próprios — Okutonda Edu, ERP, POS, CRM e HR — que podem ser adoptados de forma independente. Cada um tem o seu próprio site, com todos os detalhes.</p></details>
+      <details name="faq"><summary>Só trabalham com produtos já prontos?</summary><p>Não. Também desenvolvemos módulos personalizados para quem já usa um dos nossos produtos, soluções construídas de raiz para necessidades específicas e websites para negócios sem qualquer ligação aos nossos produtos.</p></details>
+      <details name="faq"><summary>Posso adaptar um produto já existente à minha empresa?</summary><p>Sim — é exactamente para isso que existem os módulos personalizados: funcionalidades extra construídas sobre um produto que já usa.</p></details>
+      <details name="faq"><summary>Quanto tempo demora um projecto?</summary><p>Depende do tipo de solução. Um produto pronto pode ficar operacional em poucas semanas; um sistema à medida ou um website exigem um prazo definido em conjunto, após o diagnóstico inicial.</p></details>
+      <details name="faq"><summary>O Okutonda POS funciona sem internet?</summary><p>Sim — o Okutonda POS foi desenhado para continuar a facturar sem ligação à internet, sincronizando automaticamente assim que a ligação é restabelecida.</p></details>
+      <details name="faq"><summary>Como funciona o suporte depois do lançamento?</summary><p>Suporte técnico contínuo por telefone, WhatsApp e, quando necessário, presencialmente — prestado pela mesma equipa que desenvolveu a solução.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ BANDA CTA ============ -->
-<section class="section" aria-labelledby="cta-title">
-  <div class="container">
-    <div class="cta-band" data-reveal>
-      <div class="blueprint" aria-hidden="true"></div>
+<!-- ============ CTA ============ -->
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta__panel" data-reveal>
       <h2 id="cta-title">Vamos falar sobre o seu negócio?</h2>
-      <p class="mb-5">Conte-nos o que precisa — dizemos se já temos a solução pronta ou se vale a pena construir algo novo.</p>
-      <div class="btn-group-okt justify-content-center">
-        <a class="btn btn-on-brand" href="#contacto" data-magnetic>Falar connosco <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        <a class="btn btn-whatsapp" href="https://wa.me/244945317734" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i>Falar no WhatsApp</a>
+      <p>Conte-nos o que precisa — dizemos se já temos a solução pronta ou se vale a pena construir algo novo.</p>
+      <div class="actions">
+        <a class="btn btn--primary btn--lg" href="#contacto">Falar connosco <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/244945317734" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ CONTACTO ============ -->
-<section class="section pt-0" id="contacto" aria-labelledby="contacto-title">
-  <div class="container">
-    <header class="section-head" data-reveal>
+<section class="section section--ink contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap split">
+    <div class="split__head" data-reveal>
       <p class="eyebrow">Contacto</p>
-      <h2 id="contacto-title">Fale com a nossa equipa.</h2>
+      <h2 id="contacto-title">Fale com a nossa equipa</h2>
       <p class="lead">Respondemos, em média, em menos de 15 minutos, em horário laboral.</p>
-    </header>
-
-    <div class="row gy-5 gx-lg-5" data-reveal>
-      <div class="col-lg-5 d-flex flex-column justify-content-between gap-5">
-        <ul class="contact-list">
-          <li><span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-geo-alt"></i></span><div><span class="mono-label">Localização</span><span class="value">Luanda, Angola</span></div></li>
-          <li><span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-envelope"></i></span><div><span class="mono-label">Email</span><a href="mailto:okutonda@gmail.com">okutonda@gmail.com</a></div></li>
-          <li><span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-telephone"></i></span><div><span class="mono-label">Telefone / WhatsApp</span><a href="tel:+244945317734">+244 945 317 734</a></div></li>
-        </ul>
-        <ul class="social-row" aria-label="Redes sociais">
-          <li><a class="icon-btn" href="https://www.facebook.com/profile.php?id=61565844385579" target="_blank" rel="noopener" aria-label="Facebook da OKUTONDA (abre num novo separador)"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
-          <li><a class="icon-btn" href="https://wa.me/244945317734" target="_blank" rel="noopener" aria-label="WhatsApp da OKUTONDA (abre num novo separador)"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
-          <li><a class="icon-btn" href="https://www.instagram.com/okutonda/" target="_blank" rel="noopener" aria-label="Instagram da OKUTONDA (abre num novo separador)"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-
-      <div class="col-lg-7">
-        <form class="form-panel" action="salvar-pedido.php" method="post" data-lead-form novalidate>
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label" for="f-nome">Nome <span class="req" aria-hidden="true">*</span></label>
-              <input class="form-control" id="f-nome" name="nome" type="text" autocomplete="name" required>
-              <div class="invalid-feedback">Indique o seu nome.</div>
-            </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-              <input class="form-control" id="f-email" name="email" type="email" autocomplete="email" required>
-              <div class="invalid-feedback">Indique um email válido.</div>
-            </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="f-tel">Telefone</label>
-              <input class="form-control" id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel">
-            </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="f-interesse">Do que precisa?</label>
-              <select class="form-select" id="f-interesse" name="interesse">
-                <option>Um produto pronto (Edu, ERP, POS, CRM ou HR)</option>
-                <option>Módulo personalizado para um produto existente</option>
-                <option>Desenvolvimento de uma solução à medida</option>
-                <option>Criação de um website</option>
-                <option>Ainda não sei — quero orientação</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="f-msg">Mensagem</label>
-              <textarea class="form-control" id="f-msg" name="mensagem" rows="4" placeholder="Fale-nos brevemente sobre o seu negócio e o que procura resolver."></textarea>
-            </div>
-          </div>
-          <input class="hp-field" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn-brand w-100 mt-4">Enviar pedido <i class="bi bi-send" aria-hidden="true"></i></button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note mb-0">Ao enviar, aceita a nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
-        </form>
-      </div>
+      <dl class="contact__list">
+        <div><dt>Localização</dt><dd>Luanda, Angola</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:okutonda@gmail.com">okutonda@gmail.com</a></dd></div>
+        <div><dt>Telefone / WhatsApp</dt><dd><a href="tel:+244945317734">+244 945 317 734</a></dd></div>
+        <div><dt>Redes sociais</dt><dd class="contact__social">
+          <a href="https://www.instagram.com/okutonda/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (abre num novo separador)</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61565844385579" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (abre num novo separador)</span></a>
+          <a href="https://wa.me/244945317734" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (abre num novo separador)</span></a>
+        </dd></div>
+      </dl>
     </div>
+
+    <form class="form" action="salvar-pedido.php" method="post" data-lead-form novalidate data-reveal>
+      <div class="form__grid">
+        <div class="field">
+          <label for="f-nome">Nome <span aria-hidden="true">*</span></label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+          <p class="field__error">Indique o seu nome.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email <span aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error">Indique um email válido.</p>
+        </div>
+        <div class="field">
+          <label for="f-tel">Telefone</label>
+          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-interesse">Do que precisa?</label>
+          <select id="f-interesse" name="interesse">
+            <option>Um produto pronto (Edu, ERP, POS, CRM ou HR)</option>
+            <option>Módulo personalizado para um produto existente</option>
+            <option>Desenvolvimento de uma solução à medida</option>
+            <option>Criação de um website</option>
+            <option>Ainda não sei — quero orientação</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" name="mensagem" rows="4" placeholder="Fale-nos brevemente sobre o seu negócio e o que procura resolver"></textarea>
+        </div>
+      </div>
+      <input class="hp-field" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn--primary btn--lg form__submit">Enviar pedido</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <p class="form__note">Ao enviar, aceita a nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+    </form>
   </div>
 </section>
 
 </main>
 
 <!-- ============ RODAPÉ ============ -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="row gy-5">
-      <div class="col-lg-4">
-        <a class="brand mb-4" href="#inicio" aria-label="OKUTONDA Technologies — início">
-          <img class="logo-for-dark" src="img/logo/logo-write.webp" alt="" width="403" height="120" loading="lazy">
-          <img class="logo-for-light" src="img/logo/logotipo.webp" alt="" width="438" height="120" loading="lazy">
-        </a>
-        <p class="measure-sm">Produtos de software, soluções à medida e websites para empresas, escolas e organizações em Angola.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="nav__brand" href="#inicio" aria-label="OKUTONDA Technologies — início"><img src="img/logo/logo-write.webp" alt="" width="403" height="120" loading="lazy"></a>
+        <p>Produtos de software, soluções à medida e websites para empresas, escolas e organizações em Angola.</p>
       </div>
-      <nav class="col-6 col-md-4 col-lg-2" aria-labelledby="ft-nav">
+      <nav aria-labelledby="ft-nav">
         <h2 id="ft-nav">Navegação</h2>
-        <ul class="footer-links">
+        <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#sobre">Sobre nós</a></li>
           <li><a href="#solucoes">Soluções</a></li>
@@ -641,9 +400,9 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
-      <nav class="col-6 col-md-4 col-lg-3" aria-labelledby="ft-prod">
+      <nav aria-labelledby="ft-prod">
         <h2 id="ft-prod">Os nossos produtos</h2>
-        <ul class="footer-links">
+        <ul>
           <li><a href="produtos/edu/">Okutonda Edu</a></li>
           <li><a href="produtos/erp/">Okutonda ERP</a></li>
           <li><a href="produtos/pos/">Okutonda POS</a></li>
@@ -651,9 +410,9 @@
           <li><a href="produtos/hr/">Okutonda HR</a></li>
         </ul>
       </nav>
-      <div class="col-md-4 col-lg-3">
+      <div>
         <h2>Contacto</h2>
-        <ul class="footer-links">
+        <ul>
           <li><a href="mailto:okutonda@gmail.com">okutonda@gmail.com</a></li>
           <li><a href="tel:+244945317734">+244 945 317 734</a></li>
           <li><a href="https://wa.me/244945317734" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -661,8 +420,8 @@
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="mb-0">&copy; <span data-year>2026</span> OKUTONDA Technologies. Todos os direitos reservados.</p>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> OKUTONDA Technologies. Todos os direitos reservados.</p>
       <ul>
         <li><a href="termos.html">Termos de uso</a></li>
         <li><a href="privacidade.html">Política de privacidade</a></li>
@@ -670,10 +429,6 @@
     </div>
   </div>
 </footer>
-
-<div class="fab-stack">
-  <button type="button" class="fab fab--top" data-back-to-top aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
-</div>
 
 </body>
 </html>
