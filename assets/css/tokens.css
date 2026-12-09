@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OKUTONDA Technologies — Design tokens
+   OKUTONDA Technologies — Design tokens (direcção editorial: tinta + papel)
    --------------------------------------------------------------------------
    Fonte única de verdade para cores, tipografia, espaçamentos, raios,
    sombras e movimento. Nenhum outro ficheiro deve conter valores de cor
@@ -64,9 +64,9 @@
    -------------------------------------------------------------------------- */
 :root {
   /* ---- Tipografia ---------------------------------------------------- */
-  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body:    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;  /* sem mono: números tabulares */
 
   /* Escala fluida (mobile 360px → desktop 1440px). Rácio aprox. 1.25. */
   --fs-xs:   0.75rem;                                       /* 12px — etiquetas mono, notas */
@@ -75,21 +75,21 @@
   --fs-md:   clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);  /* 17→19px — lead/introduções */
   --fs-lg:   clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);   /* 18→21px — títulos de cartão (h3) */
   --fs-xl:   clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);      /* 22→28px — subtítulos */
-  --fs-2xl:  clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);      /* 30→44px — títulos de secção (h2) */
-  --fs-3xl:  clamp(2.25rem, 1.6rem + 3vw, 4rem);            /* 36→64px — título principal (h1) */
-  --fs-stat: clamp(2rem, 1.6rem + 1.8vw, 3rem);             /* números/estatísticas */
+  --fs-2xl:  clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);      /* 30→44px — títulos de secção (h2) */
+  --fs-3xl:  clamp(2.75rem, 1.8rem + 3.8vw, 4.75rem);            /* 36→64px — título principal (h1) */
+  --fs-stat: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);             /* números/estatísticas */
 
   --fw-regular: 400;
   --fw-medium:  500;
-  --fw-semibold: 600;
-  --fw-bold:    700;
+  --fw-semibold: 500;
+  --fw-bold:    400;   /* títulos em serif regular */
 
-  --lh-tight: 1.1;    /* h1, h2 */
+  --lh-tight: 1.08;    /* h1, h2 */
   --lh-snug:  1.3;    /* h3, h4, botões */
   --lh-body:  1.65;   /* parágrafos */
 
-  --tracking-tight: -0.02em;  /* títulos */
-  --tracking-wide:  0.12em;   /* etiquetas mono em maiúsculas */
+  --tracking-tight: -0.025em;  /* títulos */
+  --tracking-wide:  0;   /* etiquetas mono em maiúsculas */
 
   --measure: 62ch;            /* largura máxima confortável de leitura */
 
@@ -113,9 +113,9 @@
 
   /* ---- Raios --------------------------------------------------------- */
   --radius-sm:   8px;     /* campos, chips pequenos */
-  --radius-md:   12px;    /* blocos de ícone, inputs grandes */
-  --radius-lg:   20px;    /* cartões */
-  --radius-xl:   32px;    /* painéis, banda CTA, formulários */
+  --radius-md:   10px;    /* blocos de ícone, inputs grandes */
+  --radius-lg:   16px;    /* cartões */
+  --radius-xl:   20px;    /* painéis, banda CTA, formulários */
   --radius-pill: 999px;   /* botões, badges */
 
   /* ---- Bordas -------------------------------------------------------- */
@@ -128,7 +128,7 @@
   --dur-slow:   400ms;  /* menus, painéis */
   --dur-reveal: 700ms;  /* entradas no scroll */
 
-  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);   /* curva da marca (expo-out) */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);   /* curva da marca (expo-out) */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --reveal-distance: 24px;
@@ -153,160 +153,108 @@
 
 
 /* --------------------------------------------------------------------------
-   3. TEMA ESCURO (por defeito)
-   Contrastes verificados contra --color-bg e --color-surface-2 (AA ≥ 4.5:1
-   para texto normal).
+   3. TEMA ÚNICO — tinta (escuro) com secções de papel (.section--alt)
+   Contrastes: texto 1 sobre tinta 15:1 · texto 2 9:1 · texto 3 5,3:1.
+   Sobre papel: texto 1 15:1 · texto 2 8:1 · texto 3 4,7:1.
+   O tema claro foi retirado; o atributo data-bs-theme fica sempre "dark".
    -------------------------------------------------------------------------- */
 :root,
-:root[data-bs-theme="dark"] {
+:root[data-bs-theme="dark"],
+:root[data-bs-theme="light"] {
   color-scheme: dark;
 
   /* Superfícies */
-  --color-bg:          var(--okt-ink-900);   /* fundo da página */
-  --color-bg-alt:      var(--okt-ink-850);   /* secções alternadas */
-  --color-bg-deep:     var(--okt-ink-950);   /* rodapé */
-  --color-surface:     var(--okt-ink-800);   /* cartões */
-  --color-surface-2:   var(--okt-ink-750);   /* cartões em hover / elevados */
-  --color-overlay:     rgba(7, 11, 20, 0.72);
-  --color-glass:       rgba(7, 11, 20, 0.78);   /* navbar com blur */
-  --color-tint:        rgba(255, 255, 255, 0.04);
-  --color-tint-strong: rgba(255, 255, 255, 0.08);
+  --color-bg:          #0e1015;
+  --color-bg-alt:      #151821;
+  --color-bg-deep:     #0a0b0f;
+  --color-surface:     #151821;
+  --color-surface-2:   #1d212c;
+  --color-overlay:     rgba(10, 11, 15, 0.72);
+  --color-glass:       rgba(14, 16, 21, 0.94);
+  --color-tint:        rgba(239, 233, 222, 0.04);
+  --color-tint-strong: rgba(239, 233, 222, 0.08);
 
   /* Texto */
-  --color-heading:     var(--okt-paper-100);  /* 17.2:1 */
-  --color-text:        var(--okt-slate-300);  /* 13.3:1 */
-  --color-text-muted:  var(--okt-slate-400);  /*  8.4:1 */
-  --color-text-subtle: var(--okt-slate-500);  /*  6.5:1 · 5.6:1 em surface-2 */
-  --color-on-primary:  var(--okt-ink-900);
+  --color-heading:     #efe9de;
+  --color-text:        #b0aa9f;
+  --color-text-muted:  #b0aa9f;
+  --color-text-subtle: #8c877d;
+  --color-on-primary:  #1a1204;
 
-  /* Marca */
-  --color-primary:        var(--okt-blue-500);
-  --color-primary-strong: var(--okt-blue-300);  /* links e realces de texto */
-  --color-primary-soft:   rgba(47, 123, 250, 0.14);
+  /* Marca: o azul só marca; a acção principal é âmbar */
+  --color-primary:        #f2b24e;
+  --color-primary-strong: #2f7bfa;   /* ligações e realces */
+  --color-primary-soft:   rgba(47, 123, 250, 0.12);
   --color-primary-border: rgba(47, 123, 250, 0.32);
-  --gradient-primary: linear-gradient(90deg, var(--okt-blue-300) 0%, var(--okt-blue-500) 100%);
-  --gradient-brand:   linear-gradient(135deg, var(--okt-navy-800) 0%, var(--okt-navy-700) 100%);
+  --gradient-primary: none;
+  --gradient-brand:   none;
 
   /* Bordas */
-  --color-border:        rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.16);
-  --color-focus:         var(--okt-blue-300);
+  --color-border:        rgba(239, 233, 222, 0.10);
+  --color-border-strong: rgba(239, 233, 222, 0.22);
+  --color-focus:         #2f7bfa;
 
   /* Estados */
-  --color-success: var(--okt-green-400);
-  --color-danger:  var(--okt-red-300);
-  --color-warning: var(--okt-amber-400);
-  --color-whatsapp: var(--okt-whatsapp);
+  --color-success: #4cc38a;
+  --color-danger:  #f08a8d;
+  --color-warning: #f2b24e;
+  --color-whatsapp: #25D366;
   --color-on-whatsapp: #04150A;
 
-  /* Sombras */
-  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.18);
-  --shadow-md:   0 10px 30px rgba(0, 0, 0, 0.28);
-  --shadow-lg:   0 30px 70px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 10px 30px rgba(47, 123, 250, 0.22);
+  /* Sombras: só neutras e discretas */
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:   0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg:   0 24px 64px rgba(0, 0, 0, 0.45);
+  --shadow-glow: none;
 
-  /* Ambiente (blobs e grelha de fundo) */
-  --fx-blob-1: rgba(47, 123, 250, 0.22);
-  --fx-blob-2: rgba(19, 74, 148, 0.28);
-  --fx-blob-3: rgba(143, 203, 255, 0.12);
-  --fx-grid:   rgba(143, 203, 255, 0.045);
-  --hero-scrim: linear-gradient(180deg, rgba(7, 11, 20, 0.84) 0%, rgba(7, 11, 20, 0.9) 55%, rgba(7, 11, 20, 0.98) 100%);
+  --fx-blob-1: transparent; --fx-blob-2: transparent; --fx-blob-3: transparent; --fx-grid: transparent;
+  --hero-scrim: linear-gradient(180deg, rgba(14, 16, 21, 0.72) 0%, rgba(14, 16, 21, 0.88) 60%, #0e1015 100%);
 
-  /* Logótipos de parceiros (silhuetas brancas) */
   --logo-filter: none;
   --logo-opacity: 0.6;
 }
 
-
-/* --------------------------------------------------------------------------
-   4. TEMA CLARO
-   -------------------------------------------------------------------------- */
-:root[data-bs-theme="light"] {
-  color-scheme: light;
-
-  --color-bg:          var(--okt-paper-0);
-  --color-bg-alt:      var(--okt-paper-50);
-  --color-bg-deep:     #EEF3FA;
-  --color-surface:     var(--okt-paper-0);
-  --color-surface-2:   var(--okt-paper-50);
-  --color-overlay:     rgba(6, 18, 37, 0.45);
-  --color-glass:       rgba(255, 255, 255, 0.86);
-  --color-tint:        rgba(11, 47, 99, 0.04);
-  --color-tint-strong: rgba(11, 47, 99, 0.08);
-
-  --color-heading:     var(--okt-navy-900);   /* 18.7:1 */
-  --color-text:        var(--okt-slate-700);  /*  8.7:1 */
-  --color-text-muted:  var(--okt-slate-600);  /*  6.1:1 */
-  --color-text-subtle: #5E6B82;               /*  5.4:1 · 5.0:1 em paper-50 */
-  --color-on-primary:  #FFFFFF;
-
-  --color-primary:        var(--okt-navy-700);
-  --color-primary-strong: var(--okt-navy-700);  /* 8.6:1 */
-  --color-primary-soft:   rgba(19, 74, 148, 0.08);
-  --color-primary-border: rgba(19, 74, 148, 0.24);
-  --gradient-primary: linear-gradient(90deg, var(--okt-navy-700) 0%, var(--okt-navy-800) 100%);
-  --gradient-brand:   linear-gradient(135deg, var(--okt-navy-800) 0%, var(--okt-navy-700) 100%);
-
-  --color-border:        rgba(11, 47, 99, 0.10);
-  --color-border-strong: rgba(11, 47, 99, 0.18);
-  --color-focus:         var(--okt-blue-500);
-
-  --color-success: var(--okt-green-700);
-  --color-danger:  var(--okt-red-700);
-  --color-warning: var(--okt-amber-700);
-
-  --shadow-sm:   0 1px 2px rgba(11, 29, 54, 0.05), 0 4px 12px rgba(11, 29, 54, 0.05);
-  --shadow-md:   0 10px 30px rgba(11, 29, 54, 0.08);
-  --shadow-lg:   0 24px 60px rgba(9, 26, 52, 0.12);
-  --shadow-glow: 0 10px 26px rgba(11, 47, 99, 0.22);
-
-  --fx-blob-1: rgba(47, 123, 250, 0.10);
-  --fx-blob-2: rgba(19, 74, 148, 0.08);
-  --fx-blob-3: rgba(143, 203, 255, 0.18);
-  --fx-grid:   rgba(11, 47, 99, 0.05);
-  --hero-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.93) 55%, rgba(255, 255, 255, 0.98) 100%);
-
+/* Secções de papel: invertem os tokens semânticos, tudo o que está lá dentro adapta-se */
+.section--alt {
+  --color-bg:          #f3eee4;
+  --color-surface:     #faf7f0;
+  --color-surface-2:   #e9e2d3;
+  --color-tint:        rgba(28, 26, 22, 0.04);
+  --color-tint-strong: rgba(28, 26, 22, 0.08);
+  --color-heading:     #1c1a16;
+  --color-text:        #4f483d;
+  --color-text-muted:  #4f483d;
+  --color-text-subtle: #6f675b;
+  --color-on-primary:  #1a1204;
+  --color-primary-strong: #1f5fd6;
+  --color-primary-soft:   rgba(31, 95, 214, 0.10);
+  --color-primary-border: rgba(31, 95, 214, 0.30);
+  --color-border:        rgba(28, 26, 22, 0.12);
+  --color-border-strong: rgba(28, 26, 22, 0.28);
+  --color-focus:         #1f5fd6;
+  --color-success: #15803d;
+  --color-danger:  #b91c1c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
   --logo-filter: brightness(0);
   --logo-opacity: 0.55;
+  color-scheme: light;
+  background: #f3eee4;
+  color: var(--color-text);
 }
 
 
 /* --------------------------------------------------------------------------
-   5. ACENTOS POR PRODUTO
-   Cada site de produto define data-product="edu|erp|pos|crm|hr" no <html>.
-   O acento identifica o produto (ícones, etiquetas, marca); os botões
-   continuam com a cor principal OKUTONDA para manter um único padrão.
-   Cores originais preservadas; tons ajustados por tema para contraste AA.
+   5. ACENTO
+   Um único acento (azul da marca) em todo o site. Os atributos data-product
+   e as classes .accent-* mantêm-se no HTML mas já não mudam a cor.
    -------------------------------------------------------------------------- */
 :root {
-  --accent:        var(--color-primary-strong);
-  --accent-soft:   var(--color-primary-soft);
-  --accent-border: var(--color-primary-border);
+  --accent:        #2f7bfa;
+  --accent-soft:   rgba(47, 123, 250, 0.12);
+  --accent-border: rgba(47, 123, 250, 0.32);
 }
-/* Escuro */
-[data-product="edu"] { --accent: #34D399; --accent-soft: rgba(52, 211, 153, 0.12); --accent-border: rgba(52, 211, 153, 0.3); }
-[data-product="erp"] { --accent: #60A5FA; --accent-soft: rgba(96, 165, 250, 0.12); --accent-border: rgba(96, 165, 250, 0.3); }
-[data-product="pos"] { --accent: #FBBF24; --accent-soft: rgba(251, 191, 36, 0.12); --accent-border: rgba(251, 191, 36, 0.3); }
-[data-product="crm"] { --accent: #A78BFA; --accent-soft: rgba(167, 139, 250, 0.12); --accent-border: rgba(167, 139, 250, 0.3); }
-[data-product="hr"]  { --accent: #F472B6; --accent-soft: rgba(244, 114, 182, 0.12); --accent-border: rgba(244, 114, 182, 0.3); }
-/* Claro */
-[data-bs-theme="light"][data-product="edu"] { --accent: #047857; --accent-soft: rgba(4, 120, 87, 0.08);  --accent-border: rgba(4, 120, 87, 0.24); }
-[data-bs-theme="light"][data-product="erp"] { --accent: #0066CC; --accent-soft: rgba(0, 102, 204, 0.08); --accent-border: rgba(0, 102, 204, 0.24); }
-[data-bs-theme="light"][data-product="pos"] { --accent: #B45309; --accent-soft: rgba(180, 83, 9, 0.08);  --accent-border: rgba(180, 83, 9, 0.24); }
-[data-bs-theme="light"][data-product="crm"] { --accent: #6D28D9; --accent-soft: rgba(109, 40, 217, 0.08); --accent-border: rgba(109, 40, 217, 0.24); }
-[data-bs-theme="light"][data-product="hr"]  { --accent: #BE185D; --accent-soft: rgba(190, 24, 93, 0.08); --accent-border: rgba(190, 24, 93, 0.24); }
-
-/* Os cartões da página principal mostram o acento de cada produto */
-.accent-edu { --accent: #34D399; --accent-soft: rgba(52, 211, 153, 0.12); --accent-border: rgba(52, 211, 153, 0.3); }
-.accent-erp { --accent: #60A5FA; --accent-soft: rgba(96, 165, 250, 0.12); --accent-border: rgba(96, 165, 250, 0.3); }
-.accent-pos { --accent: #FBBF24; --accent-soft: rgba(251, 191, 36, 0.12); --accent-border: rgba(251, 191, 36, 0.3); }
-.accent-crm { --accent: #A78BFA; --accent-soft: rgba(167, 139, 250, 0.12); --accent-border: rgba(167, 139, 250, 0.3); }
-.accent-hr  { --accent: #F472B6; --accent-soft: rgba(244, 114, 182, 0.12); --accent-border: rgba(244, 114, 182, 0.3); }
-[data-bs-theme="light"] .accent-edu { --accent: #047857; --accent-soft: rgba(4, 120, 87, 0.08);  --accent-border: rgba(4, 120, 87, 0.24); }
-[data-bs-theme="light"] .accent-erp { --accent: #0066CC; --accent-soft: rgba(0, 102, 204, 0.08); --accent-border: rgba(0, 102, 204, 0.24); }
-[data-bs-theme="light"] .accent-pos { --accent: #B45309; --accent-soft: rgba(180, 83, 9, 0.08);  --accent-border: rgba(180, 83, 9, 0.24); }
-[data-bs-theme="light"] .accent-crm { --accent: #6D28D9; --accent-soft: rgba(109, 40, 217, 0.08); --accent-border: rgba(109, 40, 217, 0.24); }
-[data-bs-theme="light"] .accent-hr  { --accent: #BE185D; --accent-soft: rgba(190, 24, 93, 0.08); --accent-border: rgba(190, 24, 93, 0.24); }
+.section--alt { --accent: #1f5fd6; --accent-soft: rgba(31, 95, 214, 0.10); --accent-border: rgba(31, 95, 214, 0.30); }
 
 
 /* --------------------------------------------------------------------------
@@ -336,7 +284,7 @@
   --bs-border-radius-xl: var(--radius-lg);
   --bs-border-radius-pill: var(--radius-pill);
   --bs-link-color:       var(--color-primary-strong);
-  --bs-link-color-rgb:   143, 203, 255;
+  --bs-link-color-rgb:   47, 123, 250;
   --bs-link-hover-color: var(--color-heading);
   --bs-focus-ring-color: color-mix(in srgb, var(--color-focus) 35%, transparent);
   --bs-form-valid-color:   var(--color-success);
@@ -346,7 +294,4 @@
   --bs-box-shadow:    var(--shadow-md);
   --bs-box-shadow-sm: var(--shadow-sm);
   --bs-box-shadow-lg: var(--shadow-lg);
-}
-:root[data-bs-theme="light"] {
-  --bs-link-color-rgb: 19, 74, 148;
 }

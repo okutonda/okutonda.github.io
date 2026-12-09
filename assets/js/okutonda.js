@@ -526,7 +526,6 @@
     initReveals();
     initCounters();
   });
-  initMagnetic();
-  initTilt();
-  initCursor();
+  /* Botões magnéticos, tilt 3D e cursor personalizado: removidos na direcção editorial
+     (movimento só onde explica algo). As funções ficam definidas mas não arrancam. */
 })();
